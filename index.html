@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>人工智能+地理信息服务专题平台 · 连云港城市 POI 智能检索与时空分析</title>
+    <script type="module" crossorigin src="./assets/index-DQAGAnGz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-cYWGXLDn.css">
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <header class="side-header">
+          <h1>AI+GIS 专题平台</h1>
+          <p>连云港城市 POI 智能检索与时空分析</p>
+        </header>
+
+        <!-- 概览统计指标 -->
+        <section class="block">
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-num" id="stat-total">0</div><div class="stat-label">POI 总数</div></div>
+            <div class="stat-card"><div class="stat-num" id="stat-category">0</div><div class="stat-label">类别数</div></div>
+            <div class="stat-card"><div class="stat-num" id="stat-rating">--</div><div class="stat-label">平均评分</div></div>
+            <div class="stat-card"><div class="stat-num" id="stat-distance">--</div><div class="stat-label">平均距离</div></div>
+          </div>
+        </section>
+
+        <!-- 检索查询 -->
+        <section class="block">
+          <div class="block-title">检索查询</div>
+          <div class="search-row">
+            <input id="keyword" type="text" placeholder="多关键词空格分隔，如：学校 海鲜" />
+          </div>
+          <div class="search-row">
+            <select id="filter-category">
+              <option value="">全部类别</option>
+              <option value="景点">景点</option>
+              <option value="餐饮">餐饮</option>
+              <option value="住宿">住宿</option>
+              <option value="学校">学校</option>
+              <option value="医院">医院</option>
+              <option value="交通">交通</option>
+            </select>
+            <select id="sort-mode">
+              <option value="recommend">综合排序</option>
+              <option value="distance">距离由近到远</option>
+              <option value="rating">评分由高到低</option>
+              <option value="name">按名称排序</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button id="btn-search" class="btn btn-primary">检索</button>
+            <button id="btn-export" class="btn btn-ghost">导出 CSV</button>
+          </div>
+          <span id="message" class="message"></span>
+        </section>
+
+        <!-- 类别图层开关 -->
+        <section class="block">
+          <div class="block-title">图层控制</div>
+          <div id="layer-toggles" class="toggle-grid"></div>
+        </section>
+
+        <!-- 智能时空分析 -->
+        <section class="block">
+          <div class="block-title">智能时空分析</div>
+          <div class="search-row">
+            <select id="analysis-category">
+              <option value="">不限类别</option>
+              <option value="景点">景点</option>
+              <option value="餐饮">餐饮</option>
+              <option value="住宿">住宿</option>
+              <option value="学校">学校</option>
+              <option value="医院">医院</option>
+              <option value="交通">交通</option>
+            </select>
+            <button id="btn-analysis" class="btn btn-primary">智能推荐</button>
+          </div>
+          <button id="btn-reference" class="btn btn-ghost">在地图上点选参考点</button>
+          <div class="search-row">
+            <select id="buffer-radius">
+              <option value="1">缓冲半径 1 公里</option>
+              <option value="2" selected>缓冲半径 2 公里</option>
+              <option value="3">缓冲半径 3 公里</option>
+            </select>
+            <button id="btn-buffer" class="btn btn-ghost">缓冲区分析</button>
+          </div>
+          <button id="btn-measure" class="btn btn-ghost">测距工具</button>
+          <div id="analysis-panel" class="analysis-panel"></div>
+        </section>
+
+        <!-- 检索结果 -->
+        <section class="block list-block">
+          <div class="block-title">检索结果 <span id="result-count" class="muted"></span></div>
+          <ul id="result-list"></ul>
+          <div id="pagination" class="pagination"></div>
+        </section>
+      </aside>
+      <div id="map"></div>
+    </div>
+  </body>
+</html>
